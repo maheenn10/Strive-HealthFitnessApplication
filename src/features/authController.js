@@ -1,5 +1,5 @@
-import { supabase } from '../supabaseClient'
-import { validateCredentials, validatePassword } from '../model/authModel'
+import { supabase } from '../services/supabaseClient'
+import { validateCredentials, validatePassword } from './authModel'
 
 export async function login (email, password) {
     console.log('Email:', email)

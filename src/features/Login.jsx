@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { login } from '../controller/authController'
+import { login } from './authController'
 
 export default function Auth() {
   const [loading, setLoading] = useState(false)

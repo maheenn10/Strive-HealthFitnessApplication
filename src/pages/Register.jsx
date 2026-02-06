@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "../services/supabaseClient"
-import Button from "../components/Button"
+import Button from "../components/ui/Button"
 
 function Register() {
   const [form, setForm] = useState({ email: "", password: "" });

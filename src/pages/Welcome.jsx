@@ -1,4 +1,4 @@
-import Button from "../components/Button"
+import Button from "../components/ui/Button"
 
 function Introduction() {
     return <div className="welcome_page">

@@ -9,6 +9,8 @@
 
 /* Card */
 .card {
+  min-height: auto;
+  overflow: visible;
   width: 100%;
   max-width: 380px;
   padding: 2rem;
@@ -27,7 +29,7 @@
 }
 
 /* Normal text */
-.text {
+.p {
     color: black;
     text-align: center;
 }
@@ -51,4 +53,20 @@
 .input:focus {
   outline: none;
   border-color: #4f46e5;
+}
+
+.submit-button {
+  padding: 0.75rem;
+  background-color: #4f46e5;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #4338ca;
 }

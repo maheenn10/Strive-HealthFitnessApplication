@@ -36,6 +36,8 @@ function Register() {
     }
   };
 
+  console.log({ error, success });
+
   return (
     <div className="container">
       <div className="card">
@@ -58,16 +60,16 @@ function Register() {
             required
           />
 
-          <Button type="submit" disabled={loading}>
+          <button className="submit-button" type="submit" disabled={loading}>
             {loading ? "Signing Up..." : "Sign Up"}
-          </Button>
+          </button>
         </form>
 
         {error && <p>{error}</p>}
         {success && <p>{success}</p>}
 
         <div>
-          <p className="text">
+          <p>
             Already have an account? <Button link="/login">Sign In</Button>
           </p>
         </div>

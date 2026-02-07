@@ -57,15 +57,15 @@ function Login() {
             onChange={handleChange}
             required
           />
-          <Button type="submit" disabled={loading}>
+          <button className="submit-button" type="submit" disabled={loading}>
             {loading ? "Signing In..." : "Sign In"}
-          </Button>
+          </button>
         </form>
 
         {error && <p>{error}</p>}
         {success && <p>{success}</p>}
         <div>
-          <p className="text">
+          <p>
           Don't have an account? <Button link="/register">Register now</Button>
           </p>
         </div>

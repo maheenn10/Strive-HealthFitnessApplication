@@ -1,12 +1,11 @@
 import {Link} from "react-router-dom"
+import "./Button.css"
 
 function Button({link, children}) {
     return (
-        <div>
-            <Link to={link} className="btn">
-                {children}
-            </Link>    
-        </div> 
+        <Link to={link} className="button">
+            {children}
+        </Link>     
     );
 }
 

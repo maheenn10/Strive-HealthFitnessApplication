@@ -4,10 +4,7 @@ function Introduction() {
     return (
     <div className="container">
         <div className="card">
-            <h2 className="title">Stay motivated</h2>
-            <p className="text">Stay healthy</p>
-            <p className="text">Stay fit</p>
-            <p className="text">Stay alert</p>
+            <h2 className="title">Welcome</h2>
             <Button link="/login">Sign in</Button>
             <Button link="/register">Register now</Button>
         </div>

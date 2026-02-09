@@ -1,0 +1,49 @@
+.navbar {
+    position: fixed;
+    overflow: hidden;
+    bottom: 0;
+    display: flex;
+    width: 100%;
+    max-width: 37.5rem; /* 393px */
+    margin: 0 auto;
+    justify-content: space-between;
+    align-items: flex-end;
+    background-color: #e4e4e4;
+    border-top: 1px solid #e0e0e0;
+    z-index: 1000;
+    height: 70px;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1E1E1E;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    max-width: 80px;
+    padding: 8px 4px;
+}
+
+.nav-item:hover {
+    background-color: #f5f5f5;
+}
+
+.nav-item.active {
+    color: #dd661d; /* Active color */
+}
+
+.nav-item i {
+    display: flex;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+

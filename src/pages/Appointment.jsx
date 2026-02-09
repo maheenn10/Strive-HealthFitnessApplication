@@ -1,5 +1,7 @@
 import "./Appointment.css";
 import Header from "../components/ui/Header";
+import Navbar_Mobile from "../components/ui/Navbar-mobile";
+
 
 function Appointment(){
     return (
@@ -7,6 +9,7 @@ function Appointment(){
             <Header title="Appointments"/>
             <div className="appointment-content">
             </div>
+            <Navbar_Mobile />
         </div>
     )
 }

@@ -1,5 +1,6 @@
 //import "./Appointment.css";
 import Header from "../components/ui/Header";
+import Navbar_Mobile from "../components/ui/Navbar-mobile";
 
 function Fitness(){
     return (
@@ -7,6 +8,7 @@ function Fitness(){
             <Header title="Fitness Tracker"/>
             <div className="fitness-content">
             </div>
+            <Navbar_Mobile />
         </div>
     )
 }

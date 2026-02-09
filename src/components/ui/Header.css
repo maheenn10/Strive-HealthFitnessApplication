@@ -2,8 +2,10 @@
 - used rem instead of px for more accuracy (cuz pixels might vary on different devices
 */
 .header-container {
+    position:sticky; 
     display: flex;
-    width: 24.625rem; /* ~394px */
+    width: 100%; /* ~394px */
+    max-width: 37.5rem;
     height: 8.75rem;  /* ~140px */
     padding: 3.75rem 1.25rem 0 1.25rem;
     justify-content: space-between;
@@ -52,6 +54,7 @@
 }
 
 /* test PC width, failed */
+/* would rather do another form for headers eh
 @media (min-width: 1024px) {
     .page-header {
         padding-top: 100px;

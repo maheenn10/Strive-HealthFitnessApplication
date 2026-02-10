@@ -59,7 +59,7 @@ function Settings() {
         },
         {
             label: 'Devices',
-            icon: 'fa-solid fa-watch',
+            icon: 'fa-solid fa-laptop',
             children: [
                 {
                     label: 'Google Pixel Watch 2',

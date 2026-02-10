@@ -40,8 +40,8 @@ function Login() {
     <div className="container">
       <div className="card">            
         <h1 className="title">Sign in to your account</h1>
-        <form className="form" onSubmit={handleSubmit}>
-          <input className="input"
+        <form onSubmit={handleSubmit}>
+          <input
             type="email"
             name="email"
             placeholder="Email"
@@ -49,7 +49,7 @@ function Login() {
             onChange={handleChange}
             required
           />
-          <input className="input"
+          <input
             type="password"
             name="password"
             placeholder="Password"

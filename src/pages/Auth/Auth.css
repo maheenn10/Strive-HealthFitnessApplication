@@ -29,20 +29,20 @@
 }
 
 /* Normal text */
-.p {
+p {
     color: black;
     text-align: center;
 }
 
 /* Form layout */
-.form {
+form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
 /* Inputs */
-.input {
+input {
   padding: 0.75rem;
   font-size: 1rem;
   border: 1px solid #ddd;
@@ -50,7 +50,7 @@
 }
 
 /* Input on-click */
-.input:focus {
+input:focus {
   outline: none;
   border-color: #4f46e5;
 }
@@ -67,6 +67,6 @@
   cursor: pointer;
 }
 
-.button:hover {
+.submit-button:hover {
   background-color: #4338ca;
 }

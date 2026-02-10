@@ -1,14 +1,29 @@
-import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom"
+import "./Stat-card.css"
 
-function Stat_card() {
-    <div className="container">
-        <div>
-            <p>Left</p>
+function Stat_card({stat}) {
+    const navigate = useNavigate();
+
+    const handleClick = () => {
+        navigate("/stat-detail", { state: { stat } });
+    };
+
+    return(
+        <div className="stat-card" onClick={handleClick}>
+            <div className="left">
+                <div className="top-left">
+                    <h3 className="name">{stat.name}</h3>
+                </div>
+                <div className="bottom-left">
+                    <h2 className="measurement">{stat.measurement}</h2>
+                    <h4 className="unit">{stat.unit}</h4>
+                </div>
+            </div>
+            <div className="right">
+                <img src={stat.url} alt={stat.name}/>
+            </div>
         </div>
-        <div>
-            <p>Right</p>
-        </div>
-    </div>
+    )
 }
 
 export default Stat_card

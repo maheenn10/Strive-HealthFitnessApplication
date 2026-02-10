@@ -4,7 +4,7 @@ export const TabArr = [
         route: '/dashboard',  
         type: 'fa-solid', 
         icon: 'fa-house', 
-        iconInactive: 'fa-regular fa-house',
+        iconInactive: 'fa-solid fa-house',
         showInNav: true 
     },
     { 

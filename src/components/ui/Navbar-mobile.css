@@ -4,7 +4,7 @@
     bottom: 0;
     display: flex;
     width: 100%;
-    max-width: 37.5rem; /* 393px */
+    /* max-width: 37.5rem; 393px */
     margin: 0 auto;
     justify-content: space-between;
     align-items: flex-end;
@@ -45,5 +45,35 @@
     display: flex;
     font-size: 24px;
     margin-bottom: 4px;
+}
+
+@media (min-width: 600px) {
+    .bottom-nav {
+        max-width: 600px;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .nav-item i {
+        font-size: 28px;
+    }
+
+    .nav-label {
+        font-size: 12px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .bottom-nav {
+        max-width: 800px;
+        padding: 1rem 2rem;
+    }
+
+    .nav-item i {
+        font-size: 32px;
+    }
+
+    .nav-label {
+        font-size: 14px;
+    }
 }
 

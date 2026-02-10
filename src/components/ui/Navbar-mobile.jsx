@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { TabArr } from "./navConfigMobile";
 import "./Navbar-Mobile.css";
+import React from "react";
 
 function Navbar_Mobile() {
     const navigate = useNavigate();
@@ -30,6 +31,7 @@ function Navbar_Mobile() {
                 );
             })}
         </nav>
+
     );
 }
 

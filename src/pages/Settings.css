@@ -1,0 +1,70 @@
+p{
+    color: black;
+    padding-left: 23px;
+    font-size: 16px;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    font-weight: 590;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+}
+
+.Profile{
+    border-bottom: 2px #d9d9d8;
+}
+
+.account-item-container {
+  width: 100%;
+  padding: 0px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.account-item-container:hover {
+  background-color: #f9f9f9;
+}
+
+.account-item-container:active {
+  background-color: #f0f0f0;
+}
+
+.account-content-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fa-user{
+  object-fit: contain;
+  font-size:25px;
+  background-color: #d9d9d9;
+  border-radius: 50%;
+  padding: 8px;
+} 
+
+.account-text-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.account-title {
+  color: black;
+  font-size: 16px;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.account-subtitle {
+  color: #5B5B5B;
+  font-size: 12px;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-weight: 500;
+}

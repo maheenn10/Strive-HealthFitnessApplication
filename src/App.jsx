@@ -7,6 +7,8 @@ import Dashboard from "./pages/Dashboard";
 import Friends from "./pages/Friends";
 import Fitness from "./pages/Fitness";
 import Food from "./pages/Food";
+import Settings from "./pages/Settings";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
         <Route path="/friends" element={<Friends />}/>
         <Route path="/fitness" element={<Fitness />}/>
         <Route path="/food" element={<Food />}/>
+        <Route path="/settings" element={<Settings />}/>
+        <Route path="/profile" element={<Profile />}/>
       </Routes>
     </main>
   )

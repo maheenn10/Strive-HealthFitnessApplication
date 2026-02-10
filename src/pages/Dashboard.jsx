@@ -1,7 +1,15 @@
-import Button from "../components/ui/Button"
+//import "./Appointment.css";
+import Header from "../components/ui/Header";
+import Navbar_Mobile from "../components/ui/Navbar-mobile";
 
-function DashBoard() {
-
+function Dashboard(){
+    return (
+        <div className="Dashboard">
+            <Header title="Summary"/>
+            <div className="Summary-BiomarkerWidgets">
+            </div>
+            <Navbar_Mobile />
+        </div>
+    )
 }
-
-export default DashBoard
+export default Dashboard;

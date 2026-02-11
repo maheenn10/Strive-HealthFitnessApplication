@@ -1,16 +1,43 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Header.css";
+import { TabArr } from "./navConfigMobile";
 
 function Header({ title, showProfileIcon = true, onProfileClick }) {
     const [currentDate, setCurrentDate] = useState(showDate(new Date()));
+    const [profileImage, setProfileImage] = useState(null);
+    const navigate = useNavigate();
+
+    const profileTab = TabArr.find(tab => tab.route === '/settings');
 
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentDate(showDate(new Date()));
-        }, 60000); //aka time updates every minute cuz 6000 miliseconds = 1 min
+        }, 60000); // Updates every minute
 
-        return () => clearInterval(interval);
+        // Load profile image from localStorage
+        const loadProfileImage = () => {
+            const savedImage = localStorage.getItem('userProfileImage');
+            setProfileImage(savedImage);
+        };
+
+        loadProfileImage();
+
+        window.addEventListener('profileImageUpdate', loadProfileImage);
+
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener('profileImageUpdate', loadProfileImage);
+        };
     }, []);
+
+    const handleProfileClick = () => {
+        if (onProfileClick) {
+            onProfileClick();
+        } else if (profileTab) {
+            navigate(profileTab.route);
+        }
+    };
 
     return (
         <header className="header-container">
@@ -19,13 +46,21 @@ function Header({ title, showProfileIcon = true, onProfileClick }) {
                 <h1 className="header-title">{title}</h1>
             </div>
             
-            {showProfileIcon && (
+            {showProfileIcon && profileTab && (
                 <button 
                     className="profile-button" 
-                    onClick={onProfileClick}
+                    onClick={handleProfileClick}
                     aria-label="Profile"
                 >
-                    <i className="fa-solid fa-user"></i> 
+                    {profileImage ? (
+                        <img 
+                            src={profileImage} 
+                            alt="Profile" 
+                            className="profile-image" 
+                        />
+                    ) : (
+                        <i className={profileTab.icon}></i>
+                    )}
                 </button>
             )}
         </header>

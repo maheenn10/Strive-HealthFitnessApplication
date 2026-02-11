@@ -50,6 +50,20 @@
     font-size: 1.5rem; /* ~18px */
     cursor: pointer;
     transition: background 0.2s ease;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center; 
+    border-radius: 50%;
+    position: absolute; 
+    top: 0;
+    left: 0;
 }
 
 @media (min-width: 600px) {

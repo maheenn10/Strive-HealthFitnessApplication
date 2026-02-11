@@ -141,7 +141,7 @@ function Settings() {
                 <p>Your account</p>
                 <button 
                     className="account-item-container" 
-                    onClick={() => navigate('/settings')}
+                    onClick={() => navigate('/profile')}
                     aria-label="Open Account Centre"
                     >
                         <div className="account-content-left">

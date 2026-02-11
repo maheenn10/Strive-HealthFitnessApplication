@@ -1,0 +1,43 @@
+.stat-card{
+    display:flex;
+    height:9rem;
+    width: 18rem;
+    background-color: rgb(228, 228, 228);
+    padding: 0 1.5rem;
+    margin:1.5rem 2.5rem;
+    border: 2px;
+    border-radius: 15px;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.stat-card:hover{
+    background-color:#D9D9D9;
+}
+
+.top-left{
+    margin-bottom: 2.5rem;
+}
+
+.bottom-left{
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin: bottom 100px;
+}
+
+.right{
+    align-items: right;
+}
+
+.unit{
+    color: #787878;
+}
+
+.measurement{
+    color: black;
+}
+
+.name{
+    color: #c44949;
+}

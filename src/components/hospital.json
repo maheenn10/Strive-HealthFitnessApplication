@@ -1,0 +1,169 @@
+{
+  "hospitals": [
+    {
+      "id": "hosp001",
+      "name": "St. Mary's Medical Center",
+      "type": "General Hospital",
+      "address": "1234 Healthcare Blvd, Medical District",
+      "phone": "+1 (555) 123-4567",
+      "rating": 4.7,
+      "specialties": ["Cardiology", "Oncology", "Orthopedics"],
+      "emergency": true,
+      "distance": "2.3 miles"
+    },
+    {
+      "id": "hosp002",
+      "name": "City General Hospital",
+      "type": "General Hospital",
+      "address": "789 Main Street, Downtown",
+      "phone": "+1 (555) 234-5678",
+      "rating": 4.5,
+      "specialties": ["Emergency Medicine", "Surgery", "Pediatrics"],
+      "emergency": true,
+      "distance": "1.8 miles"
+    },
+    {
+      "id": "hosp003",
+      "name": "Children's Health Clinic",
+      "type": "Pediatric Specialty",
+      "address": "456 Kids Lane, Family District",
+      "phone": "+1 (555) 345-6789",
+      "rating": 4.9,
+      "specialties": ["Pediatrics", "Neonatology", "Pediatric Surgery"],
+      "emergency": false,
+      "distance": "3.1 miles"
+    },
+    {
+      "id": "hosp004",
+      "name": "Heart & Vascular Institute",
+      "type": "Cardiac Specialty",
+      "address": "321 Cardio Drive, Medical Plaza",
+      "phone": "+1 (555) 456-7890",
+      "rating": 4.8,
+      "specialties": ["Cardiology", "Cardiac Surgery", "Vascular Surgery"],
+      "emergency": false,
+      "distance": "4.2 miles"
+    },
+    {
+      "id": "hosp005",
+      "name": "University Medical Center",
+      "type": "Teaching Hospital",
+      "address": "555 Research Parkway, University District",
+      "phone": "+1 (555) 567-8901",
+      "rating": 4.6,
+      "specialties": ["All Specialties", "Research", "Clinical Trials"],
+      "emergency": true,
+      "distance": "5.7 miles"
+    },
+    {
+      "id": "hosp006",
+      "name": "Orthopedic & Sports Medicine Center",
+      "type": "Orthopedic Specialty",
+      "address": "888 Athletic Way, Sports Complex",
+      "phone": "+1 (555) 678-9012",
+      "rating": 4.7,
+      "specialties": ["Orthopedics", "Sports Medicine", "Physical Therapy"],
+      "emergency": false,
+      "distance": "3.5 miles"
+    },
+    {
+      "id": "hosp007",
+      "name": "Women's Health Center",
+      "type": "Women's Specialty",
+      "address": "222 Wellness Avenue, Medical Center",
+      "phone": "+1 (555) 789-0123",
+      "rating": 4.8,
+      "specialties": ["Obstetrics", "Gynecology", "Maternal-Fetal Medicine"],
+      "emergency": false,
+      "distance": "2.9 miles"
+    },
+    {
+      "id": "hosp008",
+      "name": "Cancer Treatment Center",
+      "type": "Oncology Specialty",
+      "address": "999 Hope Street, Medical District",
+      "phone": "+1 (555) 890-1234",
+      "rating": 4.9,
+      "specialties": ["Medical Oncology", "Radiation Oncology", "Surgical Oncology"],
+      "emergency": false,
+      "distance": "4.8 miles"
+    },
+    {
+      "id": "hosp009",
+      "name": "Mental Health & Wellness Clinic",
+      "type": "Psychiatric Specialty",
+      "address": "111 Mindful Lane, Wellness District",
+      "phone": "+1 (555) 901-2345",
+      "rating": 4.6,
+      "specialties": ["Psychiatry", "Psychology", "Addiction Medicine"],
+      "emergency": false,
+      "distance": "2.1 miles"
+    },
+    {
+      "id": "hosp010",
+      "name": "Eye Care Specialists",
+      "type": "Ophthalmology Specialty",
+      "address": "333 Vision Boulevard, Medical Plaza",
+      "phone": "+1 (555) 012-3456",
+      "rating": 4.7,
+      "specialties": ["Ophthalmology", "Optometry", "LASIK Surgery"],
+      "emergency": false,
+      "distance": "3.3 miles"
+    },
+    {
+      "id": "hosp011",
+      "name": "Dental & Oral Surgery Center",
+      "type": "Dental Specialty",
+      "address": "777 Smile Street, Dental District",
+      "phone": "+1 (555) 123-4560",
+      "rating": 4.8,
+      "specialties": ["General Dentistry", "Oral Surgery", "Periodontics"],
+      "emergency": false,
+      "distance": "1.5 miles"
+    },
+    {
+      "id": "hosp012",
+      "name": "Urgent Care Plus",
+      "type": "Urgent Care",
+      "address": "444 Quick Care Road, Shopping Center",
+      "phone": "+1 (555) 234-5601",
+      "rating": 4.4,
+      "specialties": ["Urgent Care", "Minor Injuries", "Illness Treatment"],
+      "emergency": false,
+      "distance": "0.8 miles"
+    },
+    {
+      "id": "hosp013",
+      "name": "Rehabilitation & Recovery Center",
+      "type": "Rehabilitation",
+      "address": "666 Recovery Way, Health Campus",
+      "phone": "+1 (555) 345-6012",
+      "rating": 4.7,
+      "specialties": ["Physical Therapy", "Occupational Therapy", "Rehabilitation"],
+      "emergency": false,
+      "distance": "4.1 miles"
+    },
+    {
+      "id": "hosp014",
+      "name": "Dermatology Associates",
+      "type": "Dermatology Specialty",
+      "address": "888 Skin Care Lane, Medical Building",
+      "phone": "+1 (555) 456-7012",
+      "rating": 4.6,
+      "specialties": ["Dermatology", "Cosmetic Dermatology", "Skin Cancer"],
+      "emergency": false,
+      "distance": "2.7 miles"
+    },
+    {
+      "id": "hosp015",
+      "name": "Digestive Health Institute",
+      "type": "Gastroenterology Specialty",
+      "address": "999 Digestive Drive, Medical Center",
+      "phone": "+1 (555) 567-8012",
+      "rating": 4.8,
+      "specialties": ["Gastroenterology", "Hepatology", "Endoscopy"],
+      "emergency": false,
+      "distance": "3.9 miles"
+    }
+  ]
+}

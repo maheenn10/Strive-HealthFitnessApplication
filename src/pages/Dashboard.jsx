@@ -5,7 +5,7 @@ import Stat_card from "../components/Stat-card";
 
 function Dashboard(){
     const stats = [
-        {id: 1, name: "Heart Rate", unit: "BPM", measurement: "90"},
+        {id: 1, name: "Heart Rate", unit: "BPM", measurement: "90", url:"fa-solid fa-heart"},
         {id: 2, name: "Blood Pressure", unit: "mmHg", measurement: "120/80"},
         {id: 3, name: "Calories Burnt", unit: "KCal", measurement: "1240"},
     ]

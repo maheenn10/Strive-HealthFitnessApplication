@@ -5,7 +5,7 @@ function Details(stat) {
 
     const graphs = {
         D: "../assets/image.png",
-        w: "../assets/image.png",
+        W: "../assets/image.png",
         M: "../assets/image.png",
         Y: "../assets/image.png",
     };
@@ -19,11 +19,12 @@ function Details(stat) {
                         onClick={()=>setTimeframe(time)}
                         className={timeframe === time ? "active" : ""}
                     >
+                        {time}
                     </button>
                 ))}
             </div>
             <div className="graph-container">
-                <img src={graphs[timeframe]} alt={time} />
+                <img src={graphs[timeframe]} alt={timeframe} />
             </div>
         </div>
     )

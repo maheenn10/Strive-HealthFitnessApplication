@@ -25,7 +25,8 @@ function App() {
         <Route path="/food" element={<Food />}/>
         <Route path="/settings" element={<Settings />}/>
         <Route path="/profile" element={<Profile />}/>
-        <Route path="/detail" element={<Details />}/>
+        <Route path="/stat-detail" element={<Details />}/>
+
       </Routes>
     </main>
   )

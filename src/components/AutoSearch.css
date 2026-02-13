@@ -1,0 +1,181 @@
+/* AutocompleteSearch.css */
+
+/* Typography - DM Sans for UI, JetBrains Mono for technical data */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.autocomplete-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Wrapper and Input Area */
+.search-wrapper {
+  position: relative;
+  animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.search-input-container {
+  position: relative;
+}
+
+/* Custom Search Icon (Magnifying Glass) */
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.search-icon::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid #334155;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 2.5px;
+  background: #334155;
+  transform: rotate(45deg);
+  bottom: 2px;
+  right: 2px;
+  border-radius: 2px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 18px 20px 18px 56px;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: white;
+  color: #1e293b;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06),
+              0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15),
+              0 0 0 1px #3b82f6;
+  transform: translateY(-2px);
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+  max-height: 480px;
+  overflow-y: auto;
+  z-index: 100;
+  animation: dropdownSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownSlide {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scrollbar Styling */
+.dropdown::-webkit-scrollbar { width: 8px; }
+.dropdown::-webkit-scrollbar-track { background: transparent; }
+.dropdown::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* List Items */
+.result-item {
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item:hover,
+.result-item.highlighted {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+/* Helper Classes for the "renderItem" props */
+.result-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+/* Custom Add Option (Yellow Box) */
+.custom-option {
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-top: 2px dashed #fbbf24;
+  cursor: pointer;
+}
+
+.custom-option-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+/* No Results State */
+.no-results {
+  padding: 40px 20px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.no-results-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .search-input { font-size: 16px; }
+  .dropdown { max-height: 320px; }
+}

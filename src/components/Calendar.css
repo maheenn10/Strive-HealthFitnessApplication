@@ -1,0 +1,242 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.calendar-container {
+  display: flex;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35),
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  max-width: 1100px;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calendar-section {
+  flex-shrink: 0;
+}
+
+/* Header & Nav */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.nav-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(4, 67, 67, 0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #BDC6C6; /* Fallback for the text arrows */
+  font-size: 18px;
+}
+
+.nav-button:hover {
+  background: #044343;
+  color: white;
+  transform: scale(1.1);
+}
+
+.month-label {
+  font-size: 18px;
+  font-weight: 400;
+  color: #263238;
+  letter-spacing: 0.5px;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Grid Layout */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 48px);
+  gap: 8px;
+}
+
+.weekday-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3C413F;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Day Buttons */
+.calendar-day {
+  height: 48px;
+  width: 48px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  font-size: 14px;
+  font-weight: 400;
+  color: #263238; /* Numbers of clickable days */
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Lexend Deca', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day.empty {
+  cursor: default;
+}
+
+.calendar-day.past {
+  cursor: not-allowed;
+  color: #BFC9C9; /* Grey out past dates */
+}
+
+.calendar-day.marked {
+  font-weight: 600;
+}
+
+/* Selection & Highlight Logic */
+.calendar-day::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  z-index: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.calendar-day.marked::before {
+  background: rgba(4, 67, 67, 0.09);
+}
+
+.calendar-day.selected {
+  color: white !important;
+}
+
+.calendar-day.selected::before {
+  background: #044343;
+  z-index: 0;
+}
+
+.day-number {
+  position: relative;
+  z-index: 1;
+}
+
+/* Today Indicator */
+.today-indicator {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: #044343;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.calendar-day.selected .today-indicator {
+  background: white;
+}
+
+/* Side Panel */
+.side-panel {
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.5s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.time-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.time-slot {
+  display: flex;
+  gap: 8px;
+  animation: slideIn 0.4s ease-out both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.time-button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(4, 67, 67, 0.2);
+  background: white;
+  border-radius: 10px;
+  font-family: 'Lexend Deca', sans-serif;
+  color: #044343;
+  cursor: default;
+}
+
+.confirm-button {
+  padding: 12px 20px;
+  border: none;
+  background: #044343;
+  border-radius: 10px;
+  color: white;
+  font-family: 'Lexend Deca', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-button:hover {
+  background: #066b6b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(4, 67, 67, 0.2);
+}
+
+.no-data {
+  padding: 40px 0;
+  text-align: center;
+  color: #BFC9C9;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendar-container {
+    flex-direction: column;
+    padding: 30px;
+  }
+  .calendar-grid {
+    grid-template-columns: repeat(7, 40px);
+  }
+  .calendar-day {
+    height: 40px;
+    width: 40px;
+  }
+}

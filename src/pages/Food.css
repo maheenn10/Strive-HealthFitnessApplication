@@ -1,0 +1,22 @@
+.Food {
+    min-height: 100vh;
+    padding-bottom: 80px;
+    background: white;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.food-content {
+    padding: 0;
+}
+
+.food-entries-section {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #8A38F5;
+    margin-left: 20px;
+    margin-right: 20px;
+    border-radius: 5px;
+}

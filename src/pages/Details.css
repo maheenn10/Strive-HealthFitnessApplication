@@ -1,4 +1,107 @@
-.timeframe-buttons{
-    background-color: #D4D4D4;
+.details-page {
+    padding: 1rem 1.25rem;
+    font-family: "Inter", sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.details-header {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.details-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.btn-back {
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #444;
+    line-height: 1;
+}
+
+.btn-add {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #444;
+}
+
+.timeframe-buttons {
+    display: flex;
+    background-color: #e4e4e4;
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 1.25rem;
+}
+
+.timeframe-buttons button {
+    flex: 1;
+    padding: 6px 0;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #666;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.timeframe-buttons button.active {
+    background: white;
+    color: black;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.range-info {
+    margin-bottom: 1rem;
+}
+
+.range-label {
+    font-size: 0.7rem;
+    color: #888;
+    font-weight: 600;
+    margin: 0;
+}
+
+.range-values {
+    margin: 2px 0;
+}
+
+.range-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: black;
+}
+
+.range-unit {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.range-dates {
+    font-size: 0.75rem;
+    color: #888;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.chart-container {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.no-data {
+    text-align: center;
+    color: #aaa;
+    margin-top: 3rem;
 }

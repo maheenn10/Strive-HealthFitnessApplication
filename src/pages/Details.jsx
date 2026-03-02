@@ -9,6 +9,7 @@ import {
     Tooltip,
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
+import "./Details.css";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
@@ -100,7 +101,7 @@ function Details() {
         <div className="details-page">
             {/* Header */}
             <div className="details-header">
-                <button className="btn-back" onClick={() => navigate(-1)}>&#8249;</button>
+                <button className="btn-back" onClick={() => navigate(-1)}>back</button>
                 <h2>{stat.name}</h2>
                 <button className="btn-add">+</button>
             </div>

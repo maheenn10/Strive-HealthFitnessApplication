@@ -20,3 +20,492 @@
     margin-right: 20px;
     border-radius: 5px;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   CALORIE TRACKER STYLES (RESPONSIVE)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS Variables ──────────────────────────────────────────── */
+:root {
+  --ct-purple: #8A38F5;
+  --ct-purple-light: #F3E5FF;
+  --ct-red-bar: #C0392B;
+  --ct-grey-bar: #D5D5D5;
+  --ct-text: #1A1A1A;
+  --ct-sub: #6B6B6B;
+  --ct-border: #EBEBEB;
+}
+
+/* ─── Container ──────────────────────────────────────────────── */
+.ct-container {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ─── Ring Gauge (Mobile-First, Responsive) ──────────────────── */
+.ct-gauge-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 20px auto 28px;
+  padding: 0 16px;
+  max-width: 100%;
+}
+
+.ct-gauge-side {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.ct-gauge-value {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+  color: var(--ct-text);
+}
+
+.ct-gauge-label {
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--ct-sub);
+  margin-top: 2px;
+}
+
+.ct-ring-container {
+  position: relative;
+  width: clamp(100px, 30vw, 130px);
+  height: clamp(100px, 30vw, 130px);
+  max-width: 130px;
+  max-height: 130px;
+  flex-shrink: 0;
+}
+
+.ct-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ct-ring-value {
+  font-size: clamp(22px, 6vw, 26px);
+  font-weight: 700;
+  color: var(--ct-text);
+}
+
+.ct-ring-label {
+  font-size: clamp(10px, 2.5vw, 11px);
+  color: var(--ct-sub);
+}
+
+/* ─── View Toggle (Responsive) ───────────────────────────────── */
+.ct-view-toggle {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ct-toggle-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--ct-purple);
+  background: white;
+  color: var(--ct-purple);
+  font-size: clamp(13px, 3.5vw, 14px);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ct-toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.ct-toggle-btn--active {
+  background: var(--ct-purple);
+  color: white;
+}
+
+/* ─── Goals Wrapper (Responsive) ─────────────────────────────── */
+.ct-goals-wrapper {
+  margin-top: 20px;
+  padding: 16px;
+  border-top: 1px solid var(--ct-purple);
+  margin-left: 16px;
+  margin-right: 16px;
+  border-radius: 5px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ct-screen-inner {
+  padding: 0;
+  width: 100%;
+}
+
+/* ─── Goals Screen (Responsive) ──────────────────────────────── */
+.ct-section-title {
+  font-size: clamp(16px, 4vw, 18px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--ct-text);
+}
+
+.ct-goal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: clamp(13px, 3.5vw, 14px);
+  border-bottom: 1px solid var(--ct-border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ct-goal-label {
+  color: var(--ct-sub);
+}
+
+/* ─── Bar Chart (Responsive) ─────────────────────────────────── */
+.ct-chart-block {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.ct-chart-sub {
+  font-size: clamp(11px, 3vw, 12px);
+  font-weight: 600;
+  color: var(--ct-sub);
+  margin-bottom: 4px;
+}
+
+.ct-chart-range {
+  font-size: clamp(16px, 4.5vw, 18px);
+  font-weight: 700;
+  color: var(--ct-text);
+}
+
+.ct-chart-period {
+  font-size: clamp(10px, 2.5vw, 11px);
+  color: var(--ct-sub);
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+
+.ct-chart-outer {
+  position: relative;
+  padding-right: clamp(28px, 8vw, 36px);
+  width: 100%;
+}
+
+.ct-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 1.5vw, 6px);
+  height: clamp(120px, 35vw, 160px);
+  border-left: 1px solid var(--ct-border);
+  border-bottom: 1px solid var(--ct-border);
+  padding: 0 4px 0 8px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ct-bar-chart::before,
+.ct-bar-chart::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--ct-border);
+}
+
+.ct-bar-chart::before {
+  top: 0;
+}
+
+.ct-bar-chart::after {
+  top: 50%;
+}
+
+.ct-bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-bars {
+  display: flex;
+  gap: clamp(1px, 0.5vw, 2px);
+  align-items: flex-end;
+  width: 100%;
+}
+
+.ct-bar-goal,
+.ct-bar-actual {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0;
+}
+
+.ct-bar-goal {
+  background: var(--ct-grey-bar);
+}
+
+.ct-bar-actual {
+  background: var(--ct-red-bar);
+}
+
+.ct-bar-label {
+  font-size: clamp(9px, 2.2vw, 10px);
+  color: var(--ct-sub);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.ct-y-labels {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: clamp(9px, 2.2vw, 10px);
+  color: var(--ct-sub);
+}
+
+.ct-chart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ct-legend {
+  display: flex;
+  gap: clamp(10px, 3vw, 14px);
+  font-size: clamp(11px, 3vw, 12px);
+  flex-wrap: wrap;
+}
+
+.ct-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.ct-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ct-legend-dot--goal {
+  background: var(--ct-grey-bar);
+}
+
+.ct-legend-dot--actual {
+  background: var(--ct-red-bar);
+}
+
+.ct-text-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: clamp(12px, 3.2vw, 13px);
+  font-weight: 600;
+  color: var(--ct-purple);
+  padding: 4px 8px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ct-text-btn:active {
+  opacity: 0.7;
+}
+
+/* ─── Detail Screen (Responsive) ─────────────────────────────── */
+.ct-period-tabs {
+  display: flex;
+  background: var(--ct-border);
+  border-radius: 30px;
+  padding: 3px;
+  margin-bottom: 20px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ct-period-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 26px;
+  font-size: clamp(12px, 3.2vw, 13px);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--ct-sub);
+  transition: background 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ct-period-tab--active {
+  background: white;
+  color: var(--ct-text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ct-chart-title {
+  font-size: clamp(18px, 5vw, 20px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--ct-text);
+}
+
+.ct-insights {
+  background: var(--ct-purple-light);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 20px;
+  font-size: clamp(12px, 3.2vw, 13px);
+  line-height: 1.7;
+}
+
+.ct-insights-heading {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ct-text);
+}
+
+.ct-insight-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  color: var(--ct-sub);
+}
+
+.ct-insight-item::before {
+  content: '·';
+  font-size: 20px;
+  color: var(--ct-purple);
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+/* ─── Toast (Responsive) ─────────────────────────────────────── */
+.ct-toast {
+  position: fixed;
+  bottom: clamp(70px, 15vh, 90px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ct-text);
+  color: #fff;
+  font-size: clamp(12px, 3.2vw, 13px);
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 30px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 200;
+  max-width: 90%;
+  text-align: center;
+}
+
+.ct-toast--show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── Tablet Breakpoint (768px+) ─────────────────────────────── */
+@media (min-width: 768px) {
+  .ct-gauge-wrap {
+    padding: 0 32px;
+    margin: 28px auto 36px;
+  }
+
+  .ct-view-toggle {
+    padding: 0 32px;
+    gap: 12px;
+  }
+
+  .ct-goals-wrapper {
+    padding: 24px;
+    margin-left: 32px;
+    margin-right: 32px;
+  }
+
+  .ct-toggle-btn {
+    padding: 14px 20px;
+  }
+
+  .food-entries-section {
+    margin-left: 32px;
+    margin-right: 32px;
+  }
+}
+
+/* ─── Desktop Breakpoint (1024px+) ───────────────────────────── */
+@media (min-width: 1024px) {
+  .ct-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .ct-gauge-wrap {
+    padding: 0 40px;
+  }
+
+  .ct-view-toggle {
+    max-width: 500px;
+  }
+
+  .ct-goals-wrapper {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ─── Large Desktop (1440px+) ────────────────────────────────── */
+@media (min-width: 1440px) {
+  .ct-container {
+    max-width: 1000px;
+  }
+
+  .ct-goals-wrapper {
+    max-width: 900px;
+  }
+}
+
+/* ─── Touch Device Optimizations ─────────────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  .ct-toggle-btn,
+  .ct-text-btn,
+  .ct-period-tab {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

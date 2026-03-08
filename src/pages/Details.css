@@ -98,6 +98,8 @@
 .chart-container {
     width: 100%;
     margin-top: 0.5rem;
+    position: relative;
+    height: 300px;
 }
 
 .no-data {

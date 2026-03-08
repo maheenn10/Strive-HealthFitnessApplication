@@ -11,21 +11,101 @@ import {
 import { Bar } from "react-chartjs-2";
 import "./Details.css";
 
+
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
-const TIMEFRAMES = {
-    D: { label: "Day", days: 1, format: (d) => `${d.getHours()}:00` },
-    W: { label: "Week", days: 7, format: (d) => d.toLocaleDateString("en", { weekday: "short" }) },
-    M: { label: "Month", days: 30, format: (d) => `${d.getDate()} ${d.toLocaleDateString("en", { month: "short" })}` },
-    Y: { label: "Year", days: 365, format: (d) => d.toLocaleDateString("en", { month: "short" }) },
-};
+
+function getPeriodRange(timeframe, offset) {
+    const now = new Date();
+    let start, end;
+    
+
+    switch (timeframe) {
+        case "D": {
+            start = new Date(now);
+            start.setDate(now.getDate() + offset);
+            start.setHours(0, 0, 0, 0);
+            end = new Date(start);
+            end.setHours(23, 59, 59, 999);
+            break;
+        }
+        case "W": {
+            const day = now.getDay();
+            start = new Date(now);
+            start.setDate(now.getDate() - day + offset * 7);
+            start.setHours(0,0,0,0);
+            end = new Date(start);
+            end.setDate(start.getDate() + 6);
+            end.setHours(23, 59, 59, 999);
+            break;
+        }
+        case "M": {
+            start = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+            end = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0);
+            break;
+        }
+        case "Y": {
+            start = new Date(now.getFullYear() + offset, 0, 1);
+            end = new Date(now.getFullYear() + offset, 11, 31);
+            break;
+        }
+    }
+
+    return { start, end };
+}
+
+function groupReadings(readings, timeframe) {
+
+    const LABELS = {
+        D: Array.from({ length: 24 }, (_, i) => `${i}:00-${i + 1}:00`),
+        W: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        M: Array.from({ length: 31 }, (_, i) => `${i + 1}`),
+        Y: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    };
+
+    const labels = LABELS[timeframe];
+    const buckets = Array.from({ length: labels.length }, () => []);
+
+    readings.forEach((r) => {
+        const date = new Date(r.recorded_at);
+
+        let index;
+    
+        switch (timeframe) {
+            case "D":
+                index = date.getHours();
+                break;
+            case "W":
+                index = date.getDay();
+                break;
+            case "M":
+                index = date.getDate()-1;
+                break;
+            case "Y":
+                index = date.getMonth();
+                break;
+        }   
+
+        if (index >= 0 && index < buckets.length)
+            buckets[index].push(r.value);
+    });
+
+    const values = buckets.map((b) => {
+        if (b.length === 0)
+            return [0, 0];
+        return [Math.round(Math.min(...b)), Math.round(Math.max(...b))];
+    });
+
+    return { labels, values };
+}
 
 function Details() {
     const { state } = useLocation();
     const navigate = useNavigate();
     const stat = state?.stat;
+    const [periodOffset, setPeriodOffset] = useState(0);
 
-    const [timeframe, setTimeframe] = useState("W");
+    const [timeframe, setTimeframe] = useState("W"); // Loads at week when going into details page
     const [readings, setReadings] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -34,33 +114,33 @@ function Details() {
 
         async function fetchReadings() {
             setLoading(true);
-            const days = TIMEFRAMES[timeframe].days;
-            const since = new Date();
-            since.setDate(since.getDate() - days);
 
+            const { start, end } = getPeriodRange(timeframe, periodOffset);
             const { data, error } = await supabase
                 .from("biomarker_readings")
                 .select("value, recorded_at")
-                .eq("biomarker_type_id", stat.id)
-                .gte("recorded_at", since.toISOString())
+                .eq("biomarker_type_id", Number(stat.id))
+                .gte("recorded_at", start.toISOString())
+                .lte("recorded_at", end.toISOString())
                 .order("recorded_at", { ascending: true });
 
-            if (!error) setReadings(data);
+            if (!error)
+                setReadings(data);
+            
             setLoading(false);
         }
-
         fetchReadings();
-    }, [timeframe, stat]);
+    }, [timeframe, stat, periodOffset]);
 
     if (!stat) return <p>No stat selected.</p>;
 
-    const labels = readings.map((r) =>
-        TIMEFRAMES[timeframe].format(new Date(r.recorded_at))
-    );
-    const values = readings.map((r) => r.value);
-    const min = Math.min(...values);
-    const max = Math.max(...values);
+    const { labels, values } = groupReadings(readings, timeframe);
 
+    const OverallMin = values.map(v => v[0]).filter(v => v !== 0);
+    const OverallMax = values.map(v => v[1]).filter(v => v !== 0);
+    const minReading = OverallMin.length ? Math.min(...OverallMin) : 0;
+    const maxReading = OverallMax.length ? Math.max(...OverallMax) : 0;
+    
     const chartData = {
         labels,
         datasets: [
@@ -83,6 +163,7 @@ function Details() {
             },
             y: {
                 position: "right",
+                min: Math.max(0, minReading - 10), //min can't go to negative
                 grid: { color: "#f0f0f0", drawBorder: false },
                 ticks: { color: "#888", font: { size: 11 } },
             },
@@ -111,19 +192,19 @@ function Details() {
                 {["D", "W", "M", "Y"].map((t) => (
                     <button
                         key={t}
-                        onClick={() => setTimeframe(t)}
+                        onClick={() => { setTimeframe(t); setPeriodOffset(0); }}
                         className={timeframe === t ? "active" : ""}
                     >
                         {t}
                     </button>
                 ))}
             </div>
-
+            
             {/* Range Info */}
             <div className="range-info">
                 <p className="range-label">RANGE</p>
                 <p className="range-values">
-                    <span className="range-number">{min} - {max}</span>
+                    <span className="range-number">{minReading} - {maxReading}</span>
                     <span className="range-unit"> {stat.unit}</span>
                 </p>
                 <p className="range-dates">{rangeStart} - {rangeEnd}</p>
@@ -139,6 +220,12 @@ function Details() {
                     <Bar data={chartData} options={chartOptions} />
                 )}
             </div>
+
+            <div className="period-controls">
+                <button onClick={() => setPeriodOffset(periodOffset - 1)}>←</button>
+                <button onClick={() => setPeriodOffset(periodOffset + 1)}>→</button>
+            </div>
+
         </div>
     );
 }

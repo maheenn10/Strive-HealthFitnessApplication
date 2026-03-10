@@ -1,5 +1,6 @@
 .details-page {
-    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
     font-family: "Inter", sans-serif;
     max-width: 480px;
     margin: 0 auto;
@@ -38,17 +39,17 @@
     display: flex;
     background-color: #e4e4e4;
     border-radius: 10px;
-    padding: 4px;
-    gap: 4px;
+    padding: 0.25em;
+    gap: 0.25em;
     margin-bottom: 1.25rem;
 }
 
 .timeframe-buttons button {
     flex: 1;
-    padding: 6px 0;
+    padding: 0.25em 0;
     border: none;
     background: none;
-    border-radius: 8px;
+    border-radius: 0.5em;
     font-weight: 600;
     font-size: 0.85rem;
     color: #666;
@@ -106,4 +107,29 @@
     text-align: center;
     color: #aaa;
     margin-top: 3rem;
+}
+
+.period-controls {
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+
+
+.periodButton {
+    border-radius: 0.5em;
+    background-color: #e4e4e4;
+    text-align: center;
+    color:#666;
+    padding: 0.5em;
+    padding-inline: 1em;
+    border: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.periodButton:hover {
+    background-color: #D9D9D9;
 }

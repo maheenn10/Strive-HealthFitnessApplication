@@ -1,4 +1,343 @@
-@media (max-width: 600px){
+* {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 
 }
 
+.body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: 100%;
+    /* add this */
+    background: radial-gradient(at center, #E59E73, #FFD0A8);
+}
+
+.container {
+    position: relative;
+    width: min(850px, calc(100vw - 40px));
+    height: min(550px, calc(100dvh - 40px));
+    background: #fff;
+    border-radius: 2em;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    /* remove margin-top and margin-bottom entirely */
+}
+
+.container p {
+    margin: 0;
+}
+
+.form-box {
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-align: center;
+    padding: 40px;
+    z-index: 1;
+    transition: 0.6s ease-in-out 0.6s, visibility 0s 0.5s;
+    overflow-y: auto;
+    /* lets form scroll if content overflows vertically */
+}
+
+.container h1 {
+    font-size: 2.25rem;
+    margin: 10px 0;
+}
+
+.form-box.login p {
+    display: block;
+    font-size: 0.906rem;
+    font-weight: 400;
+    margin: 15px;
+}
+
+.form-box.register p {
+    display: block;
+    font-size: 0.906rem;
+    font-weight: 400;
+    margin: 15px;
+}
+
+.social-icons a {
+    text-decoration: none;
+}
+
+form {
+    width: 100%;
+}
+
+
+.login {
+    align-items: center;
+    position: center;
+}
+
+.register {
+    align-items: center;
+    position: center;
+}
+
+.container.active .form-box {
+    right: 50%;
+}
+
+.form-box.register {
+    visibility: hidden;
+}
+
+.container.active .form-box.register {
+    visibility: visible;
+}
+
+.input-box {
+    position: relative;
+    margin: 30px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 13px 20px 13px 20px;
+    background: #eee;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.input-box input::placeholder {
+    color: #888;
+    font-weight: 400;
+}
+
+.forgot-link {
+    margin: -15px 0 15px;
+}
+
+.forgot-link a,
+a:visited {
+    font-size: 0.906rem;
+    font-weight: 400;
+    color: #333;
+}
+
+.btn {
+    width: 100%;
+    height: 48px;
+    background: #DD661D;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.submit-button {
+    width: 100%;
+    height: 48px;
+    background: #DD661D;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons a {
+    display: inline-flex;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    color: #333;
+    margin: 0 8px;
+}
+
+.toggle-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.toggle-box::before {
+    content: "";
+    position: absolute;
+    left: -250%;
+    width: 300%;
+    height: 100%;
+    background: #DD661D;
+    border-radius: 2rem;
+    z-index: 2;
+    transition: 0.6s ease-in-out;
+}
+
+.container.active .toggle-box::before {
+    left: 50%;
+}
+
+.toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    transition: 0.6s ease-in-out;
+    padding: 40px;
+    text-align: center;
+    gap: 8px;
+}
+
+.toggle-panel p {
+    margin: 0;
+    /* override everything */
+    font-size: 0.906rem;
+    color: #fff;
+}
+
+.toggle-panel.toggle-left {
+    left: 0;
+}
+
+.container.active .toggle-panel.toggle-left {
+    left: -50%;
+}
+
+.toggle-panel.toggle-right {
+    right: -50%;
+}
+
+.container.active .toggle-panel.toggle-right {
+    right: 0;
+}
+
+.toggle-panel .btn {
+    width: 160px;
+    height: 46px;
+    background: #fff;
+    border: 2px solid #fff;
+    box-shadow: none;
+    color: #000;
+}
+
+.container.active .form-box.login {
+    visibility: hidden;
+    transition: 0.6s ease-in-out 0.6s, visibility 0s 1s;
+}
+
+@media screen and (max-width: 650px) {
+    .container {
+        height: calc(100dvh - 40px);
+        /* use dvh instead of vh */
+    }
+
+    .form-box {
+        bottom: 0;
+        right: 0;
+        /* reset right positioning */
+        width: 100%;
+        height: 70%;
+        transition: 0.6s ease-in-out 0.6s, visibility 0s 0.5s;
+    }
+
+    .container.active .form-box {
+        right: 0;
+        /* stop horizontal sliding */
+        bottom: 30%;
+        /* slide vertically instead */
+    }
+
+    .container.active .form-box.login {
+        visibility: hidden;
+        transition: 0.6s ease-in-out 0.6s, visibility 0s 1s;
+    }
+
+    .toggle-box::before {
+        left: 0;
+        top: -270%;
+        width: 100%;
+        height: 300%;
+        border-radius: 20vw;
+        /* rounder pill shape vertically */
+    }
+
+    .container.active .toggle-box::before {
+        left: 0;
+        top: 70%;
+        /* slide down instead of left */
+    }
+
+    .toggle-panel {
+        width: 100%;
+        height: 30%;
+        padding: 20px;
+    }
+
+    .toggle-panel.toggle-left {
+        top: 0;
+        left: 0;
+        /* reset from desktop */
+    }
+
+    .container.active .toggle-panel.toggle-left {
+        left: 0;
+        /* stop horizontal movement */
+        top: -30%;
+        /* slide up instead */
+    }
+
+    .toggle-panel.toggle-right {
+        right: 0;
+        /* reset from desktop */
+        bottom: -30%;
+    }
+
+    .container.active .toggle-panel.toggle-right {
+        bottom: 0;
+        /* slide up into view */
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .container {
+        margin-top: 5%;
+    }
+
+    .toggle-panel .btn {
+        width: 160px;
+        height: 46px;
+        background: transparent;
+        border: 2px solid #fff;
+        box-shadow: none;
+        color: #fff;
+    }
+
+    .toggle-panel h1 {
+        font-size: 1.875rem;
+        /* rem instead of px */
+    }
+}

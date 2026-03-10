@@ -10,10 +10,34 @@ import {
 } from "chart.js";
 import { Bar } from "react-chartjs-2";
 import "./Details.css";
+import Navbar_Mobile from "../components/ui/Navbar-mobile";
 
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 
+function getPeriodOffset(timeframe, latestDate) {
+    const now = new Date();
+    switch (timeframe) {
+        case "D": {
+            const diffMs = new Date(now.setHours(0,0,0,0)) - new Date(new Date(latestDate).setHours(0,0,0,0));
+            return -Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        }
+        case "W": {
+            const nowWeek = new Date(now);
+            nowWeek.setDate(now.getDate() - now.getDay());
+            nowWeek.setHours(0,0,0,0);
+            const latestWeek = new Date(latestDate);
+            latestWeek.setDate(latestDate.getDate() - latestDate.getDay());
+            latestWeek.setHours(0,0,0,0);
+            return -Math.floor((nowWeek - latestWeek) / (1000 * 60 * 60 * 24 * 7));
+        }
+        case "M":
+            return -((now.getFullYear() - latestDate.getFullYear()) * 12 + (now.getMonth() - latestDate.getMonth()));
+        case "Y":
+            return -(now.getFullYear() - latestDate.getFullYear());
+        default: return 0;
+    }
+}
 
 function getPeriodRange(timeframe, offset) {
     const now = new Date();
@@ -91,8 +115,8 @@ function groupReadings(readings, timeframe) {
     });
 
     const values = buckets.map((b) => {
-        if (b.length === 0)
-            return [0, 0];
+        if (b.length === 0) 
+            return [0,0];
         return [Math.round(Math.min(...b)), Math.round(Math.max(...b))];
     });
 
@@ -104,10 +128,42 @@ function Details() {
     const navigate = useNavigate();
     const stat = state?.stat;
     const [periodOffset, setPeriodOffset] = useState(0);
-
     const [timeframe, setTimeframe] = useState("W"); // Loads at week when going into details page
     const [readings, setReadings] = useState([]);
     const [loading, setLoading] = useState(true);
+    const { start } = getPeriodRange(timeframe, periodOffset-1);
+    const [earliestDate, setEarliestDate] = useState(null); //Sets earliest date data is available
+    const [latestDate, setLatestDate] = useState(null); //Sets most recent date data is available
+    const disableBack = earliestDate ? start < earliestDate : false;
+    
+    useEffect(() => {
+        if (!stat) return;
+        async function fetchRange() {
+            const { data: earliest } = await supabase
+                .from("biomarker_readings")
+                .select("recorded_at")
+                .eq("biomarker_type_id", Number(stat.id))
+                .order("recorded_at", { ascending: true })
+                .limit(1);
+
+            const { data: latest } = await supabase
+            .from("biomarker_readings")
+            .select("recorded_at")
+            .eq("biomarker_type_id", Number(stat.id))
+            .order("recorded_at", { ascending: false })
+            .limit(1);
+
+            if (earliest?.length)
+                setEarliestDate(new Date(earliest[0].recorded_at));
+
+            if (latest?.length) {
+                const latestDateLocal = new Date(latest[0].recorded_at);
+                setLatestDate(latestDateLocal); 
+                setPeriodOffset(getPeriodOffset(timeframe, latestDate));
+            }
+        }
+        fetchRange();
+    }, [stat]);
 
     useEffect(() => {
         if (!stat) return;
@@ -124,9 +180,11 @@ function Details() {
                 .lte("recorded_at", end.toISOString())
                 .order("recorded_at", { ascending: true });
 
-            if (!error)
+            if (!error) {
                 setReadings(data);
-            
+                if (data.length > 0 && !earliestDate)
+                    setEarliestDate(new Date(data[0].recorded_at));
+            }
             setLoading(false);
         }
         fetchReadings();
@@ -149,6 +207,7 @@ function Details() {
                 backgroundColor: "#c44949",
                 borderRadius: 6,
                 borderSkipped: false,
+                spanGaps: false,
             },
         ],
     };
@@ -179,53 +238,56 @@ function Details() {
         : "";
 
     return (
-        <div className="details-page">
-            {/* Header */}
-            <div className="details-header">
-                <button className="btn-back" onClick={() => navigate(-1)}>back</button>
-                <h2>{stat.name}</h2>
-                <button className="btn-add">+</button>
-            </div>
+        <div>
+            <div className="details-page">
+                {/* Header */}
+                <div className="details-header">
+                    <button className="btn-back" onClick={() => navigate(-1)}>back</button>
+                    <h2>{stat.name}</h2>
+                    <button className="btn-add">+</button>
+                </div>
 
-            {/* Timeframe Buttons */}
-            <div className="timeframe-buttons">
-                {["D", "W", "M", "Y"].map((t) => (
-                    <button
-                        key={t}
-                        onClick={() => { setTimeframe(t); setPeriodOffset(0); }}
-                        className={timeframe === t ? "active" : ""}
-                    >
-                        {t}
-                    </button>
-                ))}
-            </div>
-            
-            {/* Range Info */}
-            <div className="range-info">
-                <p className="range-label">RANGE</p>
-                <p className="range-values">
-                    <span className="range-number">{minReading} - {maxReading}</span>
-                    <span className="range-unit"> {stat.unit}</span>
-                </p>
-                <p className="range-dates">{rangeStart} - {rangeEnd}</p>
-            </div>
+                {/* Timeframe Buttons */}
+                <div className="timeframe-buttons">
+                    {["D", "W", "M", "Y"].map((t) => (
+                        <button
+                            key={t}
+                            onClick={() => { setTimeframe(t); setPeriodOffset(0); }}
+                            className={timeframe === t ? "active" : ""}
+                        >
+                            {t}
+                        </button>
+                    ))}
+                </div>
+                
+                {/* Range Info */}
+                <div className="range-info">
+                    <p className="range-label">RANGE</p>
+                    <p className="range-values">
+                        <span className="range-number">{minReading} - {maxReading}</span>
+                        <span className="range-unit"> {stat.unit}</span>
+                    </p>
+                    <p className="range-dates">{rangeStart} - {rangeEnd}</p>
+                </div>
 
-            {/* Chart */}
-            <div className="chart-container">
-                {loading ? (
-                    <p>Loading...</p>
-                ) : readings.length === 0 ? (
-                    <p className="no-data">No readings for this period.</p>
-                ) : (
-                    <Bar data={chartData} options={chartOptions} />
-                )}
-            </div>
+                {/* Chart */}
+                <div className="chart-container">
+                    {loading ? (
+                        <p>Loading...</p>
+                    ) : readings.length === 0 ? (
+                        <p className="no-data">No readings for this period.</p>
+                    ) : (
+                        <Bar data={chartData} options={chartOptions} />
+                    )}
+                </div>
 
-            <div className="period-controls">
-                <button onClick={() => setPeriodOffset(periodOffset - 1)}>←</button>
-                <button onClick={() => setPeriodOffset(periodOffset + 1)}>→</button>
+                {/* Period Buttons */}
+                <div className="period-controls">
+                    <button className="periodButton" onClick={() => setPeriodOffset(periodOffset - 1)} disabled={disableBack}>←</button>
+                    <button className="periodButton" onClick={() => setPeriodOffset(periodOffset + 1)} disabled={periodOffset >= 0}>→</button>
+                </div>
             </div>
-
+            <Navbar_Mobile />
         </div>
     );
 }

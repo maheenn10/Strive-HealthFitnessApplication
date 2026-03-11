@@ -5,32 +5,6 @@ import Navbar_Mobile from "../components/ui/Navbar-mobile";
 import Stat_card from "../components/Stat-card";
 
 function Dashboard() {
-    /*const stats = [
-        {
-            id: 1,
-            name: "Heart Rate",
-            unit: "BPM",
-            measurement: "107",
-            icon: "fa-solid fa-heart",
-            chartUrl: null, // replace with your chart image path
-        },
-        {
-            id: 2,
-            name: "Blood Pressure",
-            unit: "mmHg",
-            measurement: "120/80",
-            icon: "fa-solid fa-heart",
-            chartUrl: null,
-        },
-        {
-            id: 3,
-            name: "Steps Taken",
-            unit: "Steps",
-            measurement: "12000",
-            ,
-            chartUrl: null,
-        },
-    ];*/
     const [stats, setStats] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);

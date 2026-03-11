@@ -1,0 +1,110 @@
+{
+  "friends": [
+    {
+      "id": 1,
+      "name": "Alex Rivera",
+      "username": "alexr",
+      "avatar": "AR",
+      "status": "online",
+      "avatarColor": "#FF6B6B"
+    },
+    {
+      "id": 2,
+      "name": "Sam Chen",
+      "username": "samchen",
+      "avatar": "SC",
+      "status": "online",
+      "avatarColor": "#4ECDC4"
+    },
+    {
+      "id": 3,
+      "name": "Jordan Lee",
+      "username": "jlee",
+      "avatar": "JL",
+      "status": "offline",
+      "avatarColor": "#45B7D1"
+    },
+    {
+      "id": 4,
+      "name": "Taylor Kim",
+      "username": "tkim",
+      "avatar": "TK",
+      "status": "offline",
+      "avatarColor": "#96CEB4"
+    },
+    {
+      "id": 5,
+      "name": "Morgan Davis",
+      "username": "mdavis",
+      "avatar": "MD",
+      "status": "offline",
+      "avatarColor": "#FFEAA7"
+    },
+    {
+      "id": 6,
+      "name": "Casey Park",
+      "username": "cpark",
+      "avatar": "CP",
+      "status": "offline",
+      "avatarColor": "#DDA0DD"
+    },
+    {
+      "id": 7,
+      "name": "Riley Johnson",
+      "username": "rjohnson",
+      "avatar": "RJ",
+      "status": "offline",
+      "avatarColor": "#F0A500"
+    },
+    {
+      "id": 8,
+      "name": "Quinn Thompson",
+      "username": "qthompson",
+      "avatar": "QT",
+      "status": "offline",
+      "avatarColor": "#A8E6CF"
+    },
+    {
+      "id": 9,
+      "name": "Drew Martinez",
+      "username": "drewm",
+      "avatar": "DM",
+      "status": "offline",
+      "avatarColor": "#FFB7B2"
+    },
+    {
+      "id": 10,
+      "name": "Blake Wilson",
+      "username": "blakew",
+      "avatar": "BW",
+      "status": "offline",
+      "avatarColor": "#B5B9FF"
+    },
+    {
+      "id": 11,
+      "name": "Avery Moore",
+      "username": "averym",
+      "avatar": "AM",
+      "status": "offline",
+      "avatarColor": "#C7F2A4"
+    },
+    {
+      "id": 12,
+      "name": "Jamie Anderson",
+      "username": "jamiea",
+      "avatar": "JA",
+      "status": "offline",
+      "avatarColor": "#FFD3B6"
+    }
+  ],
+  "pendingRequests": [
+    {
+      "id": 101,
+      "name": "Phoenix Scott",
+      "username": "phoenixs",
+      "avatar": "PS",
+      "avatarColor": "#FF8B94",
+      "mutualFriends": 3
+    }
+  ]
+}

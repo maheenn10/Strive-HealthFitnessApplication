@@ -2,7 +2,7 @@ import {Routes, Route} from "react-router-dom"
 import Introduction from './pages/Auth/Welcome'
 import Appointment from "./pages/Appointment";
 import Dashboard from "./pages/Dashboard";
-import Friends from "./pages/Friends";
+import Friends from "./pages/friends/Friends";
 import Fitness from "./pages/Fitness";
 import Food from "./pages/Food";
 import Settings from "./pages/Settings";

@@ -1,3 +1,39 @@
+/* view transition yo */
+/* Forward: new page slides in from right, old slides out to left */
+[data-direction="forward"]::view-transition-old(root) {
+    animation: 300ms ease slide-out-left;
+}
+[data-direction="forward"]::view-transition-new(root) {
+    animation: 300ms ease slide-in-right;
+}
+
+/* Backward: new page slides in from left, old slides out to right */
+[data-direction="backward"]::view-transition-old(root) {
+    animation: 300ms ease slide-out-right;
+}
+[data-direction="backward"]::view-transition-new(root) {
+    animation: 300ms ease slide-in-left;
+}
+
+@keyframes slide-out-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+}
+@keyframes slide-in-right {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+@keyframes slide-out-right {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+@keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+
+/* nav bar own css */
+
 .navbar {
     position: fixed;
     overflow: hidden;

@@ -1,15 +1,13 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { TabArr } from "./navConfigMobile";
+import { useTransitionNavigate } from "./viewTransitionNav";
 import "./Navbar-Mobile.css";
-import React from "react";
 
 function Navbar_Mobile() {
-    const navigate = useNavigate();
     const location = useLocation();
+    const navigate = useTransitionNavigate(); // direction logic is inside here now
 
     const isActive = (route) => location.pathname === route;
-
-    // Filter to only show items where showInNav is true
     const visibleTabs = TabArr.filter(tab => tab.showInNav);
 
     return (
@@ -17,7 +15,7 @@ function Navbar_Mobile() {
             {visibleTabs.map((tab, index) => {
                 const active = isActive(tab.route);
                 const iconClass = active ? `${tab.type} ${tab.icon}` : tab.iconInactive;
-                
+
                 return (
                     <button
                         key={index}
@@ -31,7 +29,6 @@ function Navbar_Mobile() {
                 );
             })}
         </nav>
-
     );
 }
 

@@ -7,24 +7,29 @@
 }
 
 .details-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
+    margin: 0.5rem;
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    justify-content: center;
 }
 
 .details-header h2 {
     font-size: 1.1rem;
     font-weight: 700;
+    text-align: center;
+    align-content: center;
 }
 
 .btn-back {
-    font-size: 2rem;
+    margin: 0;
+    font-size: 1rem;
     background: none;
     border: none;
     cursor: pointer;
     color: #444;
-    line-height: 1;
+    text-align: left;
 }
 
 .btn-add {
@@ -33,6 +38,7 @@
     border: none;
     cursor: pointer;
     color: #444;
+    text-align: right;
 }
 
 .timeframe-buttons {
@@ -60,7 +66,7 @@
 .timeframe-buttons button.active {
     background: white;
     color: black;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .range-info {
@@ -112,7 +118,7 @@
 .period-controls {
     display: flex;
     justify-content: space-between;
-    
+
 }
 
 
@@ -121,7 +127,7 @@
     border-radius: 0.5em;
     background-color: #e4e4e4;
     text-align: center;
-    color:#666;
+    color: #666;
     padding: 0.5em;
     padding-inline: 1em;
     border: none;

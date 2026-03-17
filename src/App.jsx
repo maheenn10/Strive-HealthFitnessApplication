@@ -1,10 +1,8 @@
 import {Routes, Route} from "react-router-dom"
 import Introduction from './pages/Auth/Welcome'
-import Register from "./pages/Auth/Register";
-import Login from "./pages/Auth/Login";
 import Appointment from "./pages/Appointment";
 import Dashboard from "./pages/Dashboard";
-import Friends from "./pages/Friends";
+import Friends from "./pages/friends/Friends";
 import Fitness from "./pages/Fitness";
 import Food from "./pages/Food";
 import Settings from "./pages/Settings";
@@ -16,8 +14,6 @@ function App() {
     <main className="main-content">
       <Routes>
         <Route path="/" element={<Introduction />}/>
-        <Route path="/register" element={<Register />}/>
-        <Route path="/login" element={<Login />}/>
         <Route path="/appointment" element={<Appointment />}/>
         <Route path="/dashboard" element={<Dashboard />}/>
         <Route path="/friends" element={<Friends />}/>
